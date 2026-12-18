@@ -68,7 +68,7 @@ dotnet build src/OptimizingWandererRoutes.sln -c Release
 dotnet test src/OptimizingWandererRoutes.sln
 ```
 
-- Single target framework `net10.0` in both projects, no multi-targeting, no `RuntimeIdentifiers`.
+- Single target framework `net11.0` in both projects, no multi-targeting, no `RuntimeIdentifiers`.
   Nothing in the code is Windows specific.
 - All build properties live directly in the two `.csproj` files and are duplicated there. There is
   **no** `Directory.Build.props` in this repository.
@@ -125,7 +125,7 @@ Do not silently "clean up" these, they are existing behaviour:
   and the program ended without a visible trace. Only a start from an already existing console
   worked, because the process inherits that console. Do not set it back.
 - **The input files are not copied to the output directory.** `in.txt` to `in4.txt` have no
-  `CopyToOutputDirectory`, so `bin/Release/net10.0` contains only the assemblies. The program
+  `CopyToOutputDirectory`, so `bin/Release/net11.0` contains only the assemblies. The program
   resolves the typed file name against the current working directory, which means it has to be
   started from `src/OptimizingWandererRoutes` for a bare `in2.txt` to be found, or the full path
   has to be typed.
